@@ -584,7 +584,7 @@ static const rcclArchThresholds rcclArchThresholds_gfx950 = {
     0,                    // [1] Reduce          -- not used
     64ULL*1024*1024,      // [2] AllGather
     128ULL*1024*1024,     // [3] ReduceScatter
-    128ULL*1024*1024,     // [4] AllReduce
+    8ULL*1024*1024,       // [4] AllReduce
     0,                    // [5] SendRecv        -- not used
     0,                    // [6] Send            -- not used
     0,                    // [7] Recv            -- not used
