@@ -136,10 +136,13 @@ static_assert(alignof(union ncclLLFifoLine) == 16, "ncclLLFifoLine must stay 16-
 // Second __launch_bounds__ argument of the ncclDevKernel_* kernels. gfx950 runs
 // them with 256-thread blocks, one wave per SIMD. Without a minimum the compiler
 // can use all 512 VGPRs, and then one block holds the register file of a whole CU
-// and starves kernels that run beside it (ROCm/rocm-systems#19167). Asking for 2
-// waves per SIMD keeps the kernels at 256 VGPRs or fewer.
+// and starves kernels that run beside it (ROCm/rocm-systems#19167). The VGPRs an
+// RCCL block holds also set how much co-running compute slows down while a large
+// collective overlaps it (ROCm/rocm-systems#19178): asking for 4 waves per SIMD
+// keeps the kernels at 128 VGPRs or fewer, close to RCCL 2.27 (136), with no
+// change in collective bandwidth.
 #if defined(__gfx950__)
-#define NCCL_MIN_WAVES_PER_EU 2
+#define NCCL_MIN_WAVES_PER_EU 4
 #else
 #define NCCL_MIN_WAVES_PER_EU 1
 #endif
